@@ -1,0 +1,19 @@
+// use prisma-next
+
+model TodoList {
+  id        Int               @id @default(autoincrement())
+  title     String
+  todos     Todo[]
+  createdAt TimestamptzString @default(now())
+  updatedAt temporal.updatedAtString()
+}
+
+model Todo {
+  id        Int               @id @default(autoincrement())
+  title     String
+  done      Boolean           @default(false)
+  list      TodoList          @relation(fields: [listId], references: [id])
+  listId    Int
+  createdAt TimestamptzString @default(now())
+  updatedAt temporal.updatedAtString()
+}
